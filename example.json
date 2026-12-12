@@ -1,0 +1,40 @@
+{
+  "operations": [
+    {
+      "action": "grant",
+      "resource": "demo",
+      "owner": "a",
+      "epoch": 1
+    },
+    {
+      "action": "put",
+      "resource": "demo",
+      "owner": "a",
+      "epoch": 1,
+      "value": "first"
+    },
+    {
+      "action": "grant",
+      "resource": "demo",
+      "owner": "b",
+      "epoch": 2
+    },
+    {
+      "action": "put",
+      "resource": "demo",
+      "owner": "a",
+      "epoch": 1,
+      "value": "stale"
+    },
+    {
+      "action": "put",
+      "resource": "demo",
+      "owner": "b",
+      "epoch": 2,
+      "value": "second"
+    },
+    {
+      "action": "list"
+    }
+  ]
+}

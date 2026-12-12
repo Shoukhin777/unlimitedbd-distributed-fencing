@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-distributed-fencing",
+  "title": "UnlimitedBD Distributed Fencing",
+  "summary": "Provide a persistent receiver-side epoch gate for a synthetic protected key-value resource, atomically rejecting stale epochs and conflicting owners.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py example.json --db state.sqlite",
+    "inputs": "Local SQLite file, resource IDs, explicit grant operations carrying increasing epochs and owner IDs, and protected put operations carrying the same owner/epoch.",
+    "outputs": "Atomic accepted/rejected operations and current protected values.",
+    "limitations": "Single authoritative SQLite receiver demonstration. Grant authorization is external and assumed trusted. No quorum, cryptographic caller identity, distributed consensus, production process fencing or arbitrary commands. Do not deploy this CLI as a privileged service."
+  },
+  "source_files": [
+    "core.py",
+    "tool.py",
+    "example.json"
+  ],
+  "test_files": [
+    "test_core.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "fencing",
+    "distributed-systems",
+    "sqlite",
+    "concurrency",
+    "safety",
+    "python",
+    "open-source",
+    "unlimitedbd-labs",
+    "automation"
+  ],
+  "hashtags": [
+    "#Fencing",
+    "#DistributedSystems",
+    "#Sqlite",
+    "#Concurrency",
+    "#Safety",
+    "#Python",
+    "#OpenSource",
+    "#UnlimitedbdLabs",
+    "#Automation"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Provide a persistent receiver-side epoch gate for a synthetic protected key-value resource, atomically rejecting stale epochs and conflicting owners. Inputs: Local SQLite file, resource IDs, explicit grant operations carrying increasing epochs and owner IDs, and protected put operations carrying the same owner/epoch. Outputs: Atomic accepted/rejected operations and current protected values. Limits: Single authoritative SQLite receiver demonstration. Grant authorization is external and assumed trusted. No quorum, cryptographic caller identity, distributed consensus, production process fencing or arbitrary commands. Do not deploy this CLI as a privileged service.",
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not execution authorization."
+}

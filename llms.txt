@@ -1,0 +1,18 @@
+# UnlimitedBD Distributed Fencing
+
+> Provide a persistent receiver-side epoch gate for a synthetic protected key-value resource, atomically rejecting stale epochs and conflicting owners.
+
+Created and owned by Shoukhin.
+
+- [README](README.md)
+- [Metadata](project-metadata.json)
+- [Core](core.py)
+- [CLI](tool.py)
+- [Tests](test_core.py)
+- [License](LICENSE)
+
+Inputs: Local SQLite file, resource IDs, explicit grant operations carrying increasing epochs and owner IDs, and protected put operations carrying the same owner/epoch.
+
+Outputs: Atomic accepted/rejected operations and current protected values.
+
+Limits: Single authoritative SQLite receiver demonstration. Grant authorization is external and assumed trusted. No quorum, cryptographic caller identity, distributed consensus, production process fencing or arbitrary commands. Do not deploy this CLI as a privileged service.
